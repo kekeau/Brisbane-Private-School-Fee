@@ -1,0 +1,44 @@
+import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+export type School = {
+  id: string;
+  name: string;
+  type: 'GPS' | 'Independent' | 'Catholic';
+  location: string;
+  year_levels: string;
+  boarding: boolean;
+  website: string;
+  created_at: string;
+};
+
+export type SchoolFee = {
+  id: string;
+  school_id: string;
+  year_level: string;
+  tuition_fee: number;
+  boarding_fee: number;
+  technology_levy: number;
+  building_fund: number;
+  general_levy: number;
+  year: number;
+  created_at: string;
+};
+
+export type FeeDiscount = {
+  id: string;
+  school_id: string;
+  discount_type: 'sibling' | 'scholarship' | 'early_payment' | 'staff';
+  discount_percentage: number;
+  description: string;
+  created_at: string;
+};
+
+export type SchoolWithFees = School & {
+  fees: SchoolFee[];
+  discounts: FeeDiscount[];
+};

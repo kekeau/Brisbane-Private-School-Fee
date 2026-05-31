@@ -1,0 +1,26 @@
+/*
+  # Update School Fees to 2026
+
+  1. Changes
+    - Update all fee year values from 2025 to 2026
+    - Apply typical 3-5% fee increase to reflect 2026 pricing
+    - Updates tuition, boarding, and levy fees across all schools
+
+  2. Notes
+    - Fees are estimates based on historical increase patterns
+    - Actual 2026 fees should be confirmed directly with schools
+*/
+
+-- Update all existing fee records to 2026 with fee increases
+UPDATE school_fees 
+SET 
+  year = 2026,
+  tuition_fee = tuition_fee * 1.04,
+  boarding_fee = CASE 
+    WHEN boarding_fee > 0 THEN boarding_fee * 1.04 
+    ELSE boarding_fee 
+  END,
+  technology_levy = technology_levy * 1.03,
+  building_fund = building_fund * 1.03,
+  general_levy = general_levy * 1.03
+WHERE year = 2025;
